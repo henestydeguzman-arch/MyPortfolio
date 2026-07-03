@@ -2,7 +2,6 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaFacebookF,
-  FaInstagram,
   FaArrowUp,
 } from "react-icons/fa";
 import { Link } from "react-scroll";
@@ -65,13 +64,7 @@ export default function Footer() {
                 <FaFacebookF />
               </a>
 
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 transition hover:bg-pink-600"
-              >
-                <FaInstagram />
-              </a>
+          
 
             </div>
 

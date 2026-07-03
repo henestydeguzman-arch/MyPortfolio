@@ -4,7 +4,6 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaFacebookF,
-  FaInstagram,
   FaArrowRight,
   FaDownload,
 } from "react-icons/fa";
@@ -34,8 +33,8 @@ export default function Hero() {
           {/* Heading */}
           <h1 className="text-5xl md:text-2xl font-black leading-tight text-gray-700">
             Hi, I'm
-            <span className="block md:text-6xl text-pink-600">
-              Ana Montifalco
+            <span className="block md:text-5xl text-pink-600">
+              Henesty De Guzman
             </span>
           </h1>
 
@@ -80,7 +79,7 @@ export default function Hero() {
 <div className="flex gap-5 mt-10">
 
   <a
-    href="https://github.com/yourusername"
+    href="https://github.com/henestydeguzman-arch"
     target="_blank"
     rel="noopener noreferrer"
     className="w-12 h-12 rounded-full bg-white shadow-md hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-lg"
@@ -89,7 +88,7 @@ export default function Hero() {
   </a>
 
   <a
-    href="https://www.linkedin.com/in/yourusername"
+    href="https://www.linkedin.com/in/henesty-de-guzman-8a4949381/"
     target="_blank"
     rel="noopener noreferrer"
     className="w-12 h-12 rounded-full bg-white shadow-md hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-lg"
@@ -98,7 +97,7 @@ export default function Hero() {
   </a>
 
   <a
-    href="https://www.facebook.com/yourusername"
+    href="https://www.facebook.com/Henesty.deguzman.3998"
     target="_blank"
     rel="noopener noreferrer"
     className="w-12 h-12 rounded-full bg-white shadow-md hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-lg"
@@ -123,7 +122,7 @@ export default function Hero() {
 
           {/* Image */}
           <img
-            src="/images/resumePic.png"
+            src="/images/myResumePic.png"
             alt="Profile"
             className="relative z-10 w-[350px] md:w-[300px] object-cover"
           />

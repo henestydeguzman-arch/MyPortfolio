@@ -85,7 +85,7 @@ export default function About() {
             <div className="absolute w-[320px] h-[420px] bg-pink-100 rounded-[40px] rotate-6"></div>
 
             <img
-              src="/images/resumePic.png"
+              src="/images/myResumePic.png"
               alt="Profile"
               className="relative z-10 w-[320px] md:w-[360px] rounded-[40px] shadow-2xl object-cover"
             />
@@ -100,7 +100,7 @@ export default function About() {
             className="text-center"
           >
             <h3 className="text-4xl font-bold">
-              Information Technology Student
+             BS Information Technology
             </h3>
 
             <p className="text-gray-500 leading-8 mt-6 max-w-xl mx-auto">

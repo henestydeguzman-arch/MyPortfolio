@@ -68,7 +68,7 @@ export default function Contact() {
                   </h4>
 
                   <p className="text-gray-500">
-                    your@email.com
+                    henestydeguzman@gmail.com
                   </p>
                 </div>
               </div>
@@ -84,7 +84,7 @@ export default function Contact() {
                   </h4>
 
                   <p className="text-gray-500">
-                    +63 912 345 6789
+                    +63 9458662979
                   </p>
                 </div>
               </div>
@@ -100,7 +100,7 @@ export default function Contact() {
                   </h4>
 
                   <p className="text-gray-500">
-                    Pangasinan, Philippines
+                    Salomague Norte Bugallon, Pangasinan, Philippines
                   </p>
                 </div>
               </div>
