@@ -155,7 +155,7 @@ export default function Hero() {
             }}
             className="absolute right-0 top-24 rounded-xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur-xl"
           >
-            🔥 Firebase
+            🔥 MySQL
           </motion.div>
 
           <motion.div
