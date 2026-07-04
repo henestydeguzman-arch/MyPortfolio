@@ -1,171 +1,106 @@
 import { motion } from "framer-motion";
-import {
-  FaLaptopCode,
-  FaPalette,
-  FaDatabase,
-  FaMobileAlt,
-} from "react-icons/fa";
+import { FaCode, FaLaptopCode, FaPalette, FaRocket } from "react-icons/fa";
 
-const highlights = [
+const cards = [
   {
-    icon: <FaLaptopCode />,
-    title: "Web Development",
+    icon: <FaCode />,
+    title: "Frontend",
+    desc: "Building responsive and modern web applications.",
   },
   {
     icon: <FaPalette />,
-    title: "UI / UX Design",
+    title: "UI / UX",
+    desc: "Designing clean, user-friendly interfaces.",
   },
   {
-    icon: <FaDatabase />,
-    title: "System Development",
+    icon: <FaLaptopCode />,
+    title: "Flutter",
+    desc: "Creating cross-platform mobile applications.",
   },
   {
-    icon: <FaMobileAlt />,
-    title: "Responsive Design",
-  },
-];
-
-const stats = [
-  {
-    number: "3",
-    title: "Projects",
-  },
-  {
-    number: "2+",
-    title: "Years Learning",
-  },
-  {
-    number: "3",
-    title: "Digital Products",
-  },
-  {
-    number: "100%",
-    title: "Passion",
+    icon: <FaRocket />,
+    title: "Always Learning",
+    desc: "Continuously improving through real-world projects.",
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-8">
+    <section
+      id="about"
+      className="bg-slate-950 px-6 py-28 text-white"
+    >
+      <div className="mx-auto max-w-7xl">
 
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          transition={{ duration: .7 }}
+          className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-pink-600 font-semibold uppercase tracking-[10px]">
+          <p className="font-semibold uppercase tracking-[0.3em] text-blue-400">
             About Me
           </p>
 
-          <h2 className="text-5xl font-black mt-4">
-            Get to Know Me
+          <h2 className="mt-5 text-5xl font-black">
+            More Than Just
+            <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-500 bg-clip-text text-transparent">
+              Writing Code
+            </span>
           </h2>
 
-          <p className="text-gray-500 mt-5 max-w-2xl mx-auto leading-8">
-            I'm passionate about creating clean, modern, and user-friendly
-            digital experiences.
+          <p className="mt-8 text-lg leading-8 text-slate-400">
+            I'm an BS Information Technology passionate about developing
+            websites and applications that combine functionality with beautiful
+            design. I enjoy solving problems, learning new technologies, and
+            building projects that make a real impact.
           </p>
         </motion.div>
 
-        {/* Content */}
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-
-          {/* Image */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="relative flex justify-center"
-          >
-            <div className="absolute w-[320px] h-[420px] bg-pink-100 rounded-[40px] rotate-6"></div>
-
-            <img
-              src="/images/myResumePic.png"
-              alt="Profile"
-              className="relative z-10 w-[320px] md:w-[360px] rounded-[40px] shadow-2xl object-cover"
-            />
-          </motion.div>
-
-          {/* Text */}
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h3 className="text-4xl font-bold">
-             BS Information Technology
-            </h3>
-
-            <p className="text-gray-500 leading-8 mt-6 max-w-xl mx-auto">
-              I enjoy building modern websites, developing software solutions,
-              and creating digital products that make people's lives easier.
-
-              <br />
-              <br />
-
-              My goal is to continuously improve my technical skills while
-              delivering high-quality work with clean code and beautiful,
-              user-friendly designs.
-            </p>
-
-            {/* Highlights */}
-            <div className="grid grid-cols-2 gap-5 mt-10">
-
-              {highlights.map((item, index) => (
-                <motion.div
-                  key={index}
-                  whileHover={{ y: -6, scale: 1.03 }}
-                  transition={{ duration: 0.2 }}
-                  className="bg-pink-50 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-lg"
-                >
-                  <div className="text-pink-600 text-3xl mb-3">
-                    {item.icon}
-                  </div>
-
-                  <h4 className="font-semibold text-gray-800">
-                    {item.title}
-                  </h4>
-                </motion.div>
-              ))}
-
+        {/* Stats */}
+        <div className="mt-20 grid gap-6 md:grid-cols-3">
+          {[
+            ["3+", "Projects"],
+            ["5+", "Technologies"],
+            ["100%", "Dedication"],
+          ].map(([value, label]) => (
+            <div
+              key={label}
+              className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-xl transition hover:-translate-y-2 hover:border-blue-500"
+            >
+              <h3 className="text-5xl font-black text-blue-400">{value}</h3>
+              <p className="mt-3 text-slate-400">{label}</p>
             </div>
-          </motion.div>
-
+          ))}
         </div>
 
-        {/* Stats */}
-        <div className="grid md:grid-cols-4 gap-8 mt-24">
-
-          {stats.map((item, index) => (
+        {/* Cards */}
+        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
+              key={card.title}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-              }}
               viewport={{ once: true }}
-              whileHover={{ y: -8 }}
-              className="bg-pink-50 rounded-3xl p-10 text-center shadow-sm hover:shadow-xl transition"
+              transition={{ delay: index * 0.1 }}
+              whileHover={{ y: -10 }}
+              className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl"
             >
-              <h2 className="text-5xl font-black text-pink-600">
-                {item.number}
-              </h2>
+              <div className="mb-5 text-4xl text-blue-400">
+                {card.icon}
+              </div>
 
-              <p className="text-gray-500 mt-3">
-                {item.title}
+              <h3 className="text-xl font-bold">
+                {card.title}
+              </h3>
+
+              <p className="mt-4 text-slate-400">
+                {card.desc}
               </p>
             </motion.div>
           ))}
-
         </div>
 
       </div>

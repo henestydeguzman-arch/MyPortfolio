@@ -1,177 +1,184 @@
 import { motion } from "framer-motion";
-import { Link } from "react-scroll";
 import {
-  FaGithub,
-  FaLinkedinIn,
-  FaFacebookF,
   FaArrowRight,
   FaDownload,
+  FaGithub,
+  FaLinkedin,
+  FaFacebook,
+  FaEnvelope,
 } from "react-icons/fa";
-
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#FCFCFD]"
+      className="relative flex min-h-screen items-center overflow-hidden bg-slate-950"
     >
-      {/* Background Blobs */}
-      <div className="absolute -top-32 -left-24 w-80 h-80 rounded-full bg-pink-200/40 blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-pink-100 blur-3xl"></div>
+      {/* Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute left-[-120px] top-[-120px] h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
+        <div className="absolute bottom-[-150px] right-[-100px] h-[450px] w-[450px] rounded-full bg-cyan-500/20 blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/10 blur-3xl" />
+    </div>
 
-      <div className="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-20 px-6 lg:grid-cols-2">
         {/* LEFT */}
         <motion.div
-          initial={{ opacity: 0, x: -70 }}
+          initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
           {/* Badge */}
-          <div className="inline-flex items-center rounded-full bg-pink-100 px-5 py-2 text-pink-600 font-medium mb-8">
-            👋 Welcome to my Portfolio
+          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-green-400"></span>
+
+            <span className="text-sm text-blue-300">
+              Available for Internship
+            </span>
           </div>
 
           {/* Heading */}
-          <h1 className="text-5xl md:text-2xl font-black leading-tight text-gray-700">
-            Hi, I'm
-            <span className="block md:text-5xl text-pink-600">
-              Henesty De Guzman
+          <h1 className="text-5xl font-black leading-tight md:text-7xl">
+            Crafting
+            <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-500 bg-clip-text text-transparent">
+              Digital Experiences
             </span>
+            That Inspire.
           </h1>
 
-          {/* Subtitle */}
-          <h2 className="mt-6 text-2xl md:text-3xl font-semibold text-gray-700">
-            BS Information Technology 
-          </h2>
-
           {/* Description */}
-          <p className="mt-6 text-gray-500 leading-8 max-w-xl">
-            I design and develop clean, modern, and user-friendly digital
-            experiences. I enjoy creating websites, systems, and digital
-            products that make everyday tasks easier and more efficient.
+          <p className="mt-8 max-w-xl text-lg leading-8 text-slate-400">
+            I'm an BS Information Technology passionate about creating
+            modern web applications, beautiful user interfaces, and meaningful
+            digital experiences through clean code and thoughtful design.
           </p>
 
-         {/* Buttons */}
-<div className="mt-10 flex flex-wrap items-center gap-6">
+          {/* Buttons */}
+          <div className="mt-10 flex flex-wrap gap-4">
+            <button className="group flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-semibold transition-all duration-300 hover:scale-105 hover:bg-blue-500">
+              Explore Projects
 
-  <Link
-    to="projects"
-    smooth={true}
-    duration={600}
-    offset={-70}
-    className="inline-flex items-center gap-3 rounded-xl bg-pink-600 px-8 py-4 font-semibold text-white shadow-lg transition duration-300 hover:bg-pink-700 cursor-pointer"
-  >
-    View Projects
-    <FaArrowRight />
-  </Link>
+              <FaArrowRight className="transition group-hover:translate-x-1" />
+            </button>
 
-  <a
-    href="/pdf/Curriculum Vitae.pdf"
-    download
-    className="inline-flex items-center gap-3 rounded-xl border-2 border-pink-600 px-8 py-4 font-semibold text-pink-600 transition duration-300 hover:bg-pink-50"
-  >
-    Download CV
-    <FaDownload />
-  </a>
+           <a
+  href="/pdf/Curriculum Vitae.pdf"
+  download
+  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-7 py-4 font-semibold backdrop-blur-xl transition-all duration-300 hover:border-blue-500 hover:bg-white/10 hover:scale-105"
+>
+  <FaDownload />
+  Resume
+</a>
+          </div>
 
-</div>
           {/* Social */}
-         {/* Social */}
-<div className="flex gap-5 mt-10">
-
-  <a
+          <div className="mt-10 flex gap-5">
+            <a
     href="https://github.com/henestydeguzman-arch"
     target="_blank"
     rel="noopener noreferrer"
-    className="w-12 h-12 rounded-full bg-white shadow-md hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-lg"
+    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:text-blue-400"
   >
     <FaGithub />
   </a>
 
   <a
-    href="https://www.linkedin.com/in/henesty-de-guzman-8a4949381/"
+    href="https://linkedin.com/in/henesty-de-guzman-8a4949381/"
     target="_blank"
     rel="noopener noreferrer"
-    className="w-12 h-12 rounded-full bg-white shadow-md hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-lg"
+    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:text-blue-400"
   >
-    <FaLinkedinIn />
+    <FaLinkedin />
   </a>
 
   <a
-    href="https://www.facebook.com/Henesty.deguzman.3998"
+    href="https://facebook.com/Henesty.deguzman.3998"
     target="_blank"
     rel="noopener noreferrer"
-    className="w-12 h-12 rounded-full bg-white shadow-md hover:bg-pink-600 hover:text-white transition flex items-center justify-center text-lg"
+    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:text-blue-400"
   >
-    <FaFacebookF />
+    <FaFacebook />
   </a>
 
-  
-
-</div>
+  <a
+    href="mailto: henestydeguzman@gmail.com"
+    className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:text-blue-400"
+  >
+    <FaEnvelope />
+  </a>
+          </div>
         </motion.div>
 
         {/* RIGHT */}
         <motion.div
-          initial={{ opacity: 0, x: 70 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
           className="relative flex justify-center"
         >
-          {/* Circle */}
-          <div className="absolute w-[420px] h-[420px] rounded-full bg-pink-100"></div>
+          {/* Glow */}
+          <div className="absolute h-[420px] w-[320px] rounded-[40px] bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 opacity-30 blur-3xl" />
 
-          {/* Image */}
-          <img
-            src="/images/myResumePic.png"
-            alt="Profile"
-            className="relative z-10 w-[350px] md:w-[300px] object-cover"
-          />
+          {/* Card */}
+          <div className="relative rounded-[40px] border border-white/10 bg-white/5 p-6 backdrop-blur-2xl">
+            <img
+              src="/images/myResumePic.png"
+              alt="Profile"
+              className="h-[430px] w-[320px] rounded-[30px] object-cover"
+            />
 
-          {/* Floating Card */}
+            <div className="mt-6">
+              <h2 className="text-2xl font-bold">Henesty</h2>
+
+              <p className="mt-2 text-slate-400">
+                Frontend Developer · UI Designer
+              </p>
+            </div>
+          </div>
+
+          {/* Floating Badges */}
           <motion.div
-            animate={{ y: [0, -10, 0] }}
+            animate={{ y: [0, -15, 0] }}
             transition={{
               repeat: Infinity,
               duration: 4,
             }}
-            className="absolute bottom-12 -left-6 bg-white rounded-2xl shadow-xl p-6 z-20"
+            className="absolute left-0 top-10 rounded-xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur-xl"
           >
-            <h3 className="font-bold text-2xl text-gray-900 text-center">3</h3>
-            <p className="text-gray-500">
-              Completed Projects
-            </p>
+            ⚛ React
           </motion.div>
 
-          {/* Floating Card */}
           <motion.div
-            animate={{ y: [0, 10, 0] }}
+            animate={{ y: [0, 18, 0] }}
             transition={{
               repeat: Infinity,
-              duration: 4,
+              duration: 5,
             }}
-            className="absolute top-20 -right-6 bg-white rounded-2xl shadow-xl p-6 z-20"
+            className="absolute right-0 top-24 rounded-xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur-xl"
           >
-            <h3 className="font-bold text-2xl text-pink-600">
-              UI / UX
-            </h3>
-            <p className="text-gray-500">
-              Passionate Designer
-            </p>
+            🔥 Firebase
           </motion.div>
-        </motion.div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{
-            repeat: Infinity,
-            duration: 1.5,
-          }}
-          className="w-7 h-12 border-2 border-pink-600 rounded-full flex justify-center"
-        >
-          <div className="w-2 h-2 bg-pink-600 rounded-full mt-2"></div>
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            transition={{
+              repeat: Infinity,
+              duration: 4.5,
+            }}
+            className="absolute bottom-16 left-2 rounded-xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur-xl"
+          >
+            🎨 Figma
+          </motion.div>
+
+          <motion.div
+            animate={{ y: [0, 14, 0] }}
+            transition={{
+              repeat: Infinity,
+              duration: 4.7,
+            }}
+            className="absolute bottom-8 right-5 rounded-xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur-xl"
+          >
+            📱 Flutter
+          </motion.div>
         </motion.div>
       </div>
     </section>

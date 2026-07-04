@@ -5,7 +5,56 @@ html {
 }
 
 body {
-  background: #fcfcfd;
-  color: #1f2937;
+  margin: 0;
   overflow-x: hidden;
+  background: #050816;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #3b82f6;
+  color: white;
+}
+
+.glass {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.gradientText {
+    background: linear-gradient(90deg, #60a5fa, #22d3ee, #8b5cf6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.glow{
+
+box-shadow:
+0 0 20px rgba(59,130,246,.35),
+0 0 60px rgba(59,130,246,.15);
+
+}
+
+.section{
+
+max-width:1200px;
+margin:auto;
+padding:120px 30px;
+
+}
+
+.blurCircle{
+
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+
 }

@@ -1,124 +1,155 @@
 import { motion } from "framer-motion";
-import SkillBar from "./SkillBar";
 import {
-  FaCode,
-  FaServer,
-  FaTools,
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaReact,
+  FaGithub,
+  FaGitAlt,
+  FaFigma,
 } from "react-icons/fa";
 
-const frontend = [
-  { name: "HTML", level: 95 },
-  { name: "CSS", level: 90 },
-  { name: "JavaScript", level: 90 },
-  { name: "React", level: 90 },
-  { name: "Tailwind CSS", level: 80 },
-];
+import {
+  SiTailwindcss,
+  SiFirebase,
+  SiFlutter,
+} from "react-icons/si";
 
-const backend = [
-  { name: "PHP", level: 88 },
-  { name: "MySQL", level: 90 },
-];
-
-const tools = [
-  { name: "Figma", level: 90 },
-  { name: "VS Code", level: 95 },
-  { name: "Canva", level: 90 },
+const skills = [
+  {
+    name: "HTML",
+    icon: <FaHtml5 />,
+    level: 95,
+  },
+  {
+    name: "CSS",
+    icon: <FaCss3Alt />,
+    level: 90,
+  },
+  {
+    name: "JavaScript",
+    icon: <FaJs />,
+    level: 88,
+  },
+  {
+    name: "React",
+    icon: <FaReact />,
+    level: 85,
+  },
+  {
+    name: "Tailwind CSS",
+    icon: <SiTailwindcss />,
+    level: 90,
+  },
+  {
+    name: "Flutter",
+    icon: <SiFlutter />,
+    level: 80,
+  },
+  {
+    name: "Firebase",
+    icon: <SiFirebase />,
+    level: 75,
+  },
+  {
+    name: "Git",
+    icon: <FaGitAlt />,
+    level: 85,
+  },
+  {
+    name: "GitHub",
+    icon: <FaGithub />,
+    level: 90,
+  },
+  {
+    name: "Figma",
+    icon: <FaFigma />,
+    level: 80,
+  },
 ];
 
 export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-28 bg-[#FCFCFD]"
+      className="bg-slate-950 py-28 px-6 text-white"
     >
-      <div className="max-w-7xl mx-auto px-8">
+      <div className="mx-auto max-w-7xl">
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-
-          <p className="uppercase tracking-[10px] text-pink-600 font-semibold">
+        <div className="text-center">
+          <p className="font-semibold uppercase tracking-[0.3em] text-blue-400">
             Skills
           </p>
 
-          <h2 className="text-5xl font-black mt-4">
-            My Technical Skills
+          <h2 className="mt-4 text-5xl font-black">
+            Tech
+            <span className="block bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-500 bg-clip-text text-transparent">
+              Stack
+            </span>
           </h2>
 
-          <p className="text-gray-500 mt-5">
-            Technologies and tools I use to build modern dGiigital experiences.
+          <p className="mx-auto mt-6 max-w-2xl text-slate-400">
+            Technologies and tools I use to build responsive,
+            modern, and scalable applications.
           </p>
+        </div>
 
-        </motion.div>
+        <div className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map((skill, index) => (
+            <motion.div
+              key={skill.name}
+              initial={{
+                opacity: 0,
+                y: 40,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.08,
+              }}
+              whileHover={{
+                y: -8,
+                scale: 1.02,
+              }}
+              className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-3xl text-blue-400">
+                  {skill.icon}
+                </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+                <div className="flex-1">
+                  <div className="flex justify-between">
+                    <h3 className="font-semibold">
+                      {skill.name}
+                    </h3>
 
-          {/* Frontend */}
+                    <span className="text-blue-400">
+                      {skill.level}%
+                    </span>
+                  </div>
 
-          <motion.div
-            whileHover={{ y: -8 }}
-            className="bg-white rounded-3xl p-8 shadow-lg"
-          >
-
-            <div className="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center text-pink-600 text-3xl mb-8">
-              <FaCode />
-            </div>
-
-            <h3 className="text-2xl font-bold mb-8">
-              Frontend
-            </h3>
-
-            {frontend.map((skill) => (
-              <SkillBar key={skill.name} {...skill} />
-            ))}
-
-          </motion.div>
-
-          {/* Backend */}
-
-          <motion.div
-            whileHover={{ y: -8 }}
-            className="bg-white rounded-3xl p-8 shadow-lg"
-          >
-
-            <div className="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center text-pink-600 text-3xl mb-8">
-              <FaServer />
-            </div>
-
-            <h3 className="text-2xl font-bold mb-8">
-              Backend
-            </h3>
-
-            {backend.map((skill) => (
-              <SkillBar key={skill.name} {...skill} />
-            ))}
-
-          </motion.div>
-
-          {/* Tools */}
-
-          <motion.div
-            whileHover={{ y: -8 }}
-            className="bg-white rounded-3xl p-8 shadow-lg"
-          >
-
-            <div className="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center text-pink-600 text-3xl mb-8">
-              <FaTools />
-            </div>
-
-            <h3 className="text-2xl font-bold mb-8">
-              Tools
-            </h3>
-
-            {tools.map((skill) => (
-              <SkillBar key={skill.name} {...skill} />
-            ))}
-
-          </motion.div>
-
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{
+                        width: `${skill.level}%`,
+                      }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 1,
+                      }}
+                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400"
+                    />
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
       </div>

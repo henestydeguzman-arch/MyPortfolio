@@ -6,9 +6,9 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-function App() {
+export default function App() {
   return (
-    <>
+    <div className="bg-slate-950 text-white">
       <Navbar />
       <Hero />
       <About />
@@ -16,8 +16,6 @@ function App() {
       <Projects />
       <Contact />
       <Footer />
-    </>
+    </div>
   );
 }
-
-export default App;
